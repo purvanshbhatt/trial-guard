@@ -1,0 +1,40 @@
+/* Trial Guard. IDEA: the bill you never see coming, written out like a statement with a red "due" mark.
+   Pine ink and teal on a cool page; red only for what charges soon. The live totals are the picture. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f6f6,#0d1514);--panel:light-dark(#fff,#15201f);--ink:light-dark(#10231f,#e4eeec);--mute:light-dark(#4d615d,#9db2ad);
+  --line:light-dark(#d5e0de,#24332f);--acc:#0f766e;--acc-ink:#fff;--bad:#d1293d;--good:#0f766e;--due:#d1293d;
+  --foot-bg:#10231f;--foot-ink:#e4eeec}
+.hero{padding-block:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(32px,4.6vw,54px);max-width:18ch}
+.hero .lede{margin:12px 0 26px}
+.tg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:20px}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}}
+.bill{border-top:8px solid var(--acc)}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding-bottom:16px;border-bottom:2px dashed var(--line)}
+.totals div{display:grid}
+.totals strong{font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lbl{color:var(--mute);font-size:15px}
+.extra{margin:12px 0 4px;color:var(--mute)}.extra:empty{display:none}
+.extra b{color:var(--ink)}
+.bill h2{margin-top:16px}
+.upcoming{list-style:none;margin:0 0 16px;padding:0}
+.upcoming li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.upcoming .d{color:var(--mute);font-size:14px}
+.upcoming .n{font-weight:700}.upcoming em{font-style:normal;font-weight:600;color:var(--due);font-size:14px}
+.upcoming .w{grid-column:2 / 4;font-size:14px;color:var(--mute)}
+.upcoming li.urgent{background:color-mix(in srgb,var(--due) 9%,transparent);margin:0 -10px;padding-inline:10px;border-radius:10px;border-bottom-color:transparent}
+.upcoming li.urgent .w{color:var(--due);font-weight:750}
+.upcoming .empty{display:block}
+.tools{align-items:end;justify-content:space-between}
+.cur{width:9em}
+.add{display:grid;gap:12px}
+.add h2{margin:0}
+label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+label.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.list-head{justify-content:space-between;margin-bottom:8px}
+.list-head h2{margin:0}
+.list td strong{font-weight:750}
+.tag{font-style:normal;font-size:13px;font-weight:700;color:var(--due);border:1px solid currentColor;border-radius:99px;padding:0 7px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+tr.off td{color:var(--mute)}tr.off strong{text-decoration:line-through}
+@media(max-width:600px){.list .stack tr{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}

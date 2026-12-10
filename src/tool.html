@@ -1,0 +1,52 @@
+<section class="hero">
+<div class="wrap">
+  <h1>{{H1}}</h1>
+  <p class="lede">{{LEDE}}</p>
+  <div class="tg">
+    <div class="card bill" aria-live="polite">
+      <div class="totals">
+        <div><span class="lbl">You pay</span><strong id="t-month">$0</strong><span class="lbl">a month</span></div>
+        <div><span class="lbl">That's</span><strong id="t-year">$0</strong><span class="lbl">a year</span></div>
+      </div>
+      <p id="t-extra" class="extra"></p>
+      <h2>Next 30 days</h2>
+      <ol id="upcoming" class="upcoming"></ol>
+      <div class="row tools">
+        <button class="btn pri" id="ics-all" type="button">Add reminders to my calendar</button>
+        <label class="f cur">Currency<select class="in" id="currency"></select></label>
+      </div>
+    </div>
+
+    <form class="card add" id="form" autocomplete="off">
+      <h2 id="form-title">Add a subscription or free trial</h2>
+      <label class="f">Name<input class="in" id="f-name" list="names" required placeholder="e.g. Music streaming"></label>
+      <datalist id="names"></datalist>
+      <div class="grid2">
+        <label class="f">Price<input class="in" id="f-price" inputmode="decimal" required placeholder="9.99"></label>
+        <label class="f">Billed<select class="in" id="f-cycle"><option value="month">Every month</option><option value="year">Every year</option><option value="quarter">Every 3 months</option><option value="week">Every week</option></select></label>
+        <label class="f" id="f-next-l">Next charge<input class="in" id="f-next" type="date" required></label>
+        <label class="f">Remind me<select class="in" id="f-remind"><option value="1">1 day before</option><option value="2" selected>2 days before</option><option value="3">3 days before</option><option value="7">1 week before</option><option value="0">On the day</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="f-trial"> This is a free trial that turns into a paid plan</label>
+      <label class="f">Where to cancel (optional link)<input class="in" id="f-url" inputmode="url" placeholder="https://"></label>
+      <p id="f-err" class="warn" hidden></p>
+      <div class="row"><button class="btn pri" id="f-save" type="submit">Add it</button><button class="btn" id="f-cancel" type="button" hidden>Cancel edit</button></div>
+    </form>
+  </div>
+
+  <div class="card list">
+    <div class="row list-head">
+      <h2>Your subscriptions</h2>
+      <div class="row">
+        <button class="btn small" id="clear-ex" type="button" hidden>Remove the examples</button>
+        <button class="btn small" id="export" type="button">Back up</button>
+        <label class="btn small" for="import">Restore</label><input type="file" id="import" accept=".json,application/json" class="vh">
+        <button class="btn small" id="csv" type="button">Download CSV</button>
+      </div>
+    </div>
+    <p class="note" id="ex-note" hidden>These are made-up examples so you can see how it works. Remove them when you add your own.</p>
+    <table class="t stack" id="table"></table>
+    <p class="note">Saved in this browser only, never uploaded. Use Back up to keep a copy or move to another device.</p>
+  </div>
+</div>
+</section>

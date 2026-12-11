@@ -31,8 +31,47 @@ const FAQ = [
   ['Can it cancel subscriptions for me?', 'No. It tells you what to cancel and when, and you can save each service\'s cancel page with it. Cancelling yourself is usually a few clicks and nobody needs your login.'],
   ['Is it free?', 'Yes, with no account and no ads. It is funded by people who buy the author a coffee.'],
 ];
+// Page-specific answers, so each landing page answers its own search on its own (and isn't a near-copy of the home page).
+const ANSWERS = {
+  'free-trial-reminder': `<section class="sec"><div class="wrap"><div class="prose">
+  <h2>How do I get reminded before a free trial charges me?</h2>
+  <p>Add the trial with its start date and length. Trial Guard works out the day it turns into a paid plan and gives you a calendar file with a reminder before that day, two days before by default. The reminder lives in the calendar you already check, so it reaches you even if you never open this site again.</p>
+  <h2>Three habits that stop surprise charges</h2>
+  <ol>
+    <li><strong>Log the trial the minute you start it.</strong> The start date is the one detail you can't look up later.</li>
+    <li><strong>Check whether you can cancel straight away.</strong> Subscriptions billed through the App Store and Google Play keep working until the trial ends even if you cancel on day one, so cancelling early costs nothing there. Some other services end access as soon as you cancel, so check first.</li>
+    <li><strong>Keep the reminder a day or two early.</strong> That leaves time if cancelling takes more than one click, or the account needs a password reset first.</li>
+  </ol>
+</div></div></section>`,
+  'subscription-cost-calculator': `<section class="sec"><div class="wrap"><div class="prose">
+  <h2>How much do my subscriptions cost per year?</h2>
+  <p>Multiply each monthly price by 12 and each weekly price by 52, then add the yearly ones. Small monthly charges add up quickly, and seeing the yearly figure is usually what makes people cancel.</p>
+  <h2>Worked example</h2>
+  <table class="compare"><thead><tr><th>Subscription (example prices)</th><th>Billed</th><th>Per year</th></tr></thead><tbody>
+    <tr><td>Video streaming, $15.99</td><td>Monthly</td><td>$191.88</td></tr>
+    <tr><td>Music, $11.99</td><td>Monthly</td><td>$143.88</td></tr>
+    <tr><td>Cloud storage, $2.99</td><td>Monthly</td><td>$35.88</td></tr>
+    <tr><td>Gym, $40.00</td><td>Monthly</td><td>$480.00</td></tr>
+    <tr><td>Software licence, $99.00</td><td>Yearly</td><td>$99.00</td></tr>
+  </tbody></table>
+  <p>That is $70.97 a month plus one yearly bill, or $950.64 a year. Add yours above and Trial Guard shows the same monthly and yearly totals.</p>
+</div></div></section>`,
+  'rocket-money-alternative': `<section class="sec"><div class="wrap"><div class="prose">
+  <h2>Is there a subscription tracker that doesn't need my bank login?</h2>
+  <p>Yes. Trial Guard tracks subscriptions and free trials from what you type in, so it never sees your bank account. Rocket Money finds subscriptions by reading your transactions, which means linking a checking account, even on its free version.</p>
+  <table class="compare"><thead><tr><th></th><th>Trial Guard</th><th>Rocket Money</th></tr></thead><tbody>
+    <tr><td>Bank login needed</td><td>No</td><td>Yes, at least one checking account</td></tr>
+    <tr><td>Finds subscriptions for you</td><td>No, you add them (about two minutes from a recent statement)</td><td>Yes, from your transactions</td></tr>
+    <tr><td>Cancels for you</td><td>No, it reminds you in time to cancel</td><td>Concierge cancellation on its paid plan</td></tr>
+    <tr><td>Price</td><td>Free</td><td>Free, with a paid Premium plan</td></tr>
+    <tr><td>Where your data lives</td><td>In your browser, with a backup file</td><td>On the company's servers</td></tr>
+  </tbody></table>
+  <p>The trade-off is plain: a bank-linked app does the finding for you; Trial Guard gives up that convenience so your banking stays private.</p>
+</div></div></section>`,
+};
+
 const page = (slug, nav, preset, title, desc, h1, lede, faq = FAQ) => ({ slug, nav, preset, title, desc, faq,
-  body: TOOL.replace('{{H1}}', h1).replace('{{LEDE}}', lede) + MORE });
+  body: TOOL.replace('{{H1}}', h1).replace('{{LEDE}}', lede) + (ANSWERS[slug] || '') + MORE });
 
 build({
   root: __dirname, name: 'Trial Guard', slug: 'trial-guard', themeColor: '#0f766e', category: 'FinanceApplication',
